@@ -39,3 +39,32 @@
 .project:hover .project-arrow,.project:focus-visible .project-arrow{transform:rotate(45deg) scale(1.12)}
 @keyframes surfCutDrift{0%,100%{transform:rotate(-17deg) skew(-7deg,4deg)}50%{transform:rotate(-12deg) skew(-3deg,2deg)}}
 @media (prefers-reduced-motion:reduce){.hero-art-rings{animation:none}.project::before{transition:none}.project:hover::before,.project:focus-visible::before{transform:translateX(0)}}
+
+/* S07 — Rad Dog printshop: original ink textures and surf/skate composition.
+   This is deliberately CSS artwork, not a theme, preset, or external image. */
+:root{--paper:#f9f4e6;--ink:#0c0b11;--acid:#b9fa31;--bubble:#fa4fb3;--spray:#5fe7f4;--sunset:#ff7449}
+/* A screen-printed paper grain: transparent dots, never a stock texture. */
+.hero{isolation:isolate}
+.hero::before{content:'';position:absolute;z-index:-1;inset:5% -4% 1%;pointer-events:none;opacity:.17;background-image:radial-gradient(circle,#f9f4e6 0 1px,transparent 1.4px);background-size:11px 11px;mask-image:linear-gradient(100deg,transparent 4%,#000 40%,transparent 91%)}
+/* Make the headline feel like three separate hand-pasted gig-poster cuts. */
+.hero-headline .line-one{width:max-content;max-width:100%;text-shadow:3px 3px 0 var(--ink),6px 6px 0 var(--sunset)}
+.hero-headline .line-two{text-shadow:4px 5px 0 var(--ink),8px 9px 0 var(--bubble);transform:translateX(-.012em) rotate(1.7deg) skewX(-3deg)}
+.hero-headline .line-three{filter:drop-shadow(5px 6px 0 #fa4fb3);transform:rotate(-2.5deg) skewX(2deg)}
+/* Cyan spray arc, hand-cut speed slash, and the surfboard's wake. */
+.hero-composition::before{content:'';position:absolute;width:27%;height:15%;right:3%;bottom:7%;z-index:1;border-top:clamp(5px,.75vw,11px) solid var(--spray);border-radius:50%;transform:rotate(-23deg);pointer-events:none}
+.hero-composition::after{content:'';position:absolute;width:18%;height:8%;right:3%;bottom:8%;z-index:1;background:repeating-linear-gradient(110deg,transparent 0 13px,var(--bubble) 13px 19px,transparent 19px 32px);clip-path:polygon(0 35%,100% 0,94% 58%,0 100%);transform:rotate(-15deg);pointer-events:none}
+.hero-art{transition:filter .3s ease}
+.hero-art:hover{filter:drop-shadow(19px 23px 0 #08080d) drop-shadow(-5px -5px 0 var(--spray))}
+/* Project titles are inked on the page; offset overprint comes alive on interaction. */
+.project h3{position:relative;z-index:1;transform-origin:left center}
+.project:hover h3,.project:focus-visible h3{transform:translateX(12px) skew(-6deg) rotate(-.6deg);text-shadow:3px 3px 0 rgba(255,255,255,.36)}
+.project-symbol{font-family:Impact,'Arial Black',sans-serif;font-weight:900}
+/* Tear-cut transitions and deliberate print misregistration. */
+.breakout{clip-path:polygon(0 1.6%,11% .6%,21% 1.9%,33% .8%,46% 1.7%,59% .5%,72% 1.8%,86% .6%,100% 1.4%,100% 98.3%,87% 99.4%,71% 98.4%,56% 99.5%,39% 98.2%,21% 99.2%,8% 98.1%,0 99%)}
+.breakout::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#0c0b11 1.1px,transparent 1.5px);background-size:13px 13px;mask-image:linear-gradient(100deg,#000,transparent 73%)}
+.breakout-splat{filter:drop-shadow(9px 9px 0 var(--bubble));transform:rotate(-16deg)}
+/* Contact gets an inked skate-sticker edge instead of a clean corporate block. */
+.contact::before{content:'';position:absolute;inset:0 0 auto;height:16px;background:repeating-linear-gradient(105deg,var(--ink) 0 13px,transparent 13px 31px);opacity:.9;pointer-events:none}
+.contact-star{filter:drop-shadow(7px 8px 0 var(--bubble))}
+@media(max-width:700px){.hero-composition::before{width:42%;right:1%;bottom:5%}.hero-composition::after{width:28%;right:0;bottom:4%}.hero-headline .line-one{text-shadow:2px 2px 0 var(--ink),4px 4px 0 var(--sunset)}.hero-headline .line-two{text-shadow:2px 3px 0 var(--ink),4px 5px 0 var(--bubble)}.hero-headline .line-three{filter:drop-shadow(3px 3px 0 var(--bubble))}.breakout-splat{filter:drop-shadow(5px 5px 0 var(--bubble))}}
+@media(prefers-reduced-motion:reduce){.hero-art{transition:none}}
