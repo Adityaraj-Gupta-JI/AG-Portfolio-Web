@@ -1,0 +1,11 @@
+{
+  "name": "ag-portfolio-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal portfolio website — engineering, research and innovation.",
+  "type": "module",
+  "scripts": {},
+  "engines": {
+    "node": ">=22"
+  }
+}
