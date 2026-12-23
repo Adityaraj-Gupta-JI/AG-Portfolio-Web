@@ -14,6 +14,41 @@ function SlimeMark({ className = '' }: { className?: string }) {
   return <svg className={className} viewBox="0 0 520 390" fill="none" aria-hidden="true"><path d="M37 158C-1 102 52 45 127 48c53 2 67-31 122-31 53 0 68 33 119 34 81 2 135 56 106 115-18 37-62 30-67 73-4 31 16 70-12 80-28 10-45-19-41-55 2-25-11-36-25-22-15 15-6 80-36 85-35 6-43-35-41-76 1-23-12-27-24-9-16 24-8 89-42 92-31 3-42-36-34-78 5-25-3-33-22-23-39 20-80 3-93-25Z" fill="currentColor" stroke="#09080d" strokeWidth="14" strokeLinejoin="round"/><path d="M100 111c38-37 88-48 125-44M291 69c28 0 49 9 66 24" stroke="#f9ffda" strokeWidth="11" strokeLinecap="round" opacity=".65"/><path d="M132 167c27-12 44-12 66-2M288 161c24-10 46-8 64 4" stroke="#09080d" strokeWidth="9" strokeLinecap="round"/><path d="M159 212c48 42 108 43 160 1" stroke="#09080d" strokeWidth="12" strokeLinecap="round"/><path d="m67 54-23-24m397 21 24-25M18 230l-13 23m468-6 23 20" stroke="#09080d" strokeWidth="11" strokeLinecap="round"/></svg>;
 }
 
+
+// S05: Original Rad Dog mascot. All shapes are authored in SVG; no image or font service.
+function RadDogMark({ className = '' }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 520 390" role="img" aria-label="Rad Dog surf mascot riding an electric pink board">
+    <g stroke="#0b0910" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round">
+      {/* Surfboard and spray: deliberately asymmetric, like hand-cut sticker art. */}
+      <path d="M51 298 Q190 263 451 315 Q367 368 159 356 Q78 349 51 298Z" fill="#ff55ae"/>
+      <path d="M92 314 Q237 291 411 328" fill="none" stroke="#fff0d4" strokeWidth="7"/>
+      <path d="M62 283 27 267 46 299 13 316 66 319M452 292l34-27-14 38 34 18-46 4" fill="#60eff5"/>
+      <path d="m98 244-34-41 60 14M392 236l55-34-22 56" fill="#ff8c39"/>
+      {/* Ears, scruffy cheek tufts and hair: unmistakably canine. */}
+      <path d="M147 119 105 24 211 83 282 68 375 18 354 136 Q413 164 393 240 L362 268 332 258 311 295 282 263 247 278 225 255 175 265 146 233 111 231 137 193 Q105 169 147 119Z" fill="#c5ff30"/>
+      <path d="M151 100 126 57 188 95M314 89l45-43-18 70" fill="#ff68b6" strokeWidth="6"/>
+      <path d="m179 101 23-29 12 31 28-27 12 30 25-24" fill="#f9f1df"/>
+      {/* Sunglasses with a lightning-shaped bridge and two cyan lenses. */}
+      <path d="M151 143 Q200 121 240 145 L232 188 Q194 207 161 184Z" fill="#16121c"/>
+      <path d="M260 144 Q309 124 351 144 L341 184 Q307 208 266 185Z" fill="#16121c"/>
+      <path d="m235 150 17-12 16 14M153 152l-24-7m223 8 26-8" fill="none"/>
+      <path d="m170 154 45-10-32 34m95-22 48-11-31 35" fill="none" stroke="#5eeefa" strokeWidth="7"/>
+      {/* Snout, nose, grin and tongue. */}
+      <path d="M224 191 Q251 176 284 193 Q319 201 302 229 Q287 244 256 236 Q229 252 211 228 Q198 207 224 191Z" fill="#fff1d5"/>
+      <path d="M240 194q18-12 36 1l-18 16Z" fill="#141018" strokeWidth="5"/>
+      <path d="M258 211q-4 26-31 18m31-18q17 25 35 9" fill="none" strokeWidth="6"/>
+      <path d="M264 235q7 27 25 31 21-17 8-37" fill="#ff62a9" strokeWidth="6"/>
+      {/* Small gnarly paws clutch the deck. */}
+      <path d="M177 249q-30 8-25 33l18 8 12-13 14 8 15-23M330 255q27 3 34 31l-18 9-12-14-13 8-13-24" fill="#c5ff30"/>
+    </g>
+    <g fill="none" strokeLinecap="round" strokeWidth="8">
+      <path d="m80 126-36-14m45 40-43 4m363-20 40-17m-35 44 45 8" stroke="#5eeefa"/>
+      <path d="m109 68-12-30m297 39 16-28" stroke="#ff5bae"/>
+    </g>
+    <path d="m389 66 10-30 8 24 24 8-24 7-8 25-8-25-22-7Z" fill="#ff9c3e" stroke="#0b0910" strokeWidth="5"/>
+  </svg>;
+}
+
 function ScratchStar({ className = '' }: { className?: string }) {
   return <svg className={className} viewBox="0 0 200 200" aria-hidden="true"><path d="m101 5 22 59 58-31-29 59 43 36-62 2-13 63-27-53-59 32 27-59L6 85l63-4Z" fill="currentColor" stroke="#09080d" strokeWidth="8" strokeLinejoin="round"/></svg>;
 }
@@ -58,7 +93,7 @@ export default function App() {
         <div className="hero-composition">
           <span className="hero-vertical" aria-hidden="true">THE STRANGE SIDE OF ENGINEERING — 2026</span>
           <div className="hero-headline"><span className="line-one">THINK</span><span className="line-two">WEIRD<span className="bang">!</span></span><span className="line-three">BUILD <i>REAL.</i></span></div>
-          <div className="hero-art" aria-hidden="true"><div className="hero-art-rings"/><SlimeMark className="hero-slime"/><div className="hero-art-tag">100%<br/>UNFINISHED<br/>CURIOSITY</div></div>
+          <div className="hero-art" aria-hidden="true"><div className="hero-art-rings"/><RadDogMark className="hero-slime"/><div className="hero-art-tag">100%<br/>UNFINISHED<br/>CURIOSITY</div></div>
           <ScratchStar className="hero-star"/><div className="hero-sticker" aria-hidden="true">IDEAS<br/>WITH<br/>TEETH ↗</div>
         </div>
         <div className="hero-foot"><p>Hey, I'm <strong>Adityaraj.</strong> I research hard questions, engineer experimental systems, and make things that probably shouldn't fit in one category.</p><a className="loud-button" href="#projects">ENTER THE LAB <ArrowDownRight size={24}/></a></div>
