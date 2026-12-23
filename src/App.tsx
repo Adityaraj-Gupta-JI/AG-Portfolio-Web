@@ -18,6 +18,17 @@ function SlimeMark({ className = '' }: { className?: string }) {
 // S05: Original Rad Dog mascot. All shapes are authored in SVG; no image or font service.
 function RadDogMark({ className = '' }: { className?: string }) {
   return <svg className={className} viewBox="0 0 520 390" role="img" aria-label="Rad Dog surf mascot riding an electric pink board">
+    {/* The wave shares the board's lower contour. Keep it in the same SVG
+        coordinate space, so there is no detached water or CSS positioning. */}
+    <g strokeLinejoin="round" strokeLinecap="round">
+      {/* Filled water body: its upper edge follows the board's underside exactly. */}
+      <path d="M51 298 Q78 349 159 356 Q367 368 451 315 Q465 345 447 359 Q394 386 302 385 Q180 391 105 365 Q63 349 51 298Z" fill="#59e9f5" stroke="#0b0910" strokeWidth="8"/>
+      {/* Deep-pink underside of the breaking wave, not a floating stripe. */}
+      <path d="M106 365 Q180 391 302 385 Q394 386 447 359 Q409 386 337 393 Q210 403 139 380Z" fill="#ff55ae" stroke="#0b0910" strokeWidth="5"/>
+      {/* Foam highlights remain inside the filled water silhouette. */}
+      <path d="M125 365 Q179 381 229 380 M314 380 Q365 379 411 363" fill="none" stroke="#fff1d5" strokeWidth="5"/>
+      <path d="M63 347 31 336 41 356 M459 345 491 330 480 354" fill="#59e9f5" stroke="#0b0910" strokeWidth="5"/>
+    </g>
     <g stroke="#0b0910" strokeWidth="9" strokeLinejoin="round" strokeLinecap="round">
       {/* Surfboard and spray: deliberately asymmetric, like hand-cut sticker art. */}
       <path d="M51 298 Q190 263 451 315 Q367 368 159 356 Q78 349 51 298Z" fill="#ff55ae"/>
