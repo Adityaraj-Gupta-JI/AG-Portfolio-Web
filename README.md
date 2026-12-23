@@ -1,45 +1,30 @@
 # AG Portfolio Web
 
-Personal portfolio website for Adityaraj Gupta.
+Experimental portfolio for Adityaraj Gupta, focused on engineering, research and innovation.
 
-## Purpose
+## Development
 
-An interactive digital portfolio showcasing engineering,
-research, innovation, and selected professional work.
+Requires Node.js 22 or later.
 
-## Project Status
+```bash
+npm install
+npm run dev
+```
 
-Foundation setup — website implementation pending.
+Visit http://127.0.0.1:5173. Production validation: `npm run build`.
 
-## Planned Technology
+## Project status
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Cloudflare deployment
+Sprint 01 visual prototype. Not yet production content-approved. See `docs/SPRINT-01.md`.
 
-The technical architecture will be finalized before
-implementation.
+## Photo
 
-## Development Principles
+To use an approved portrait, place a landscape/square image at `public/portrait.jpg`. The hero will automatically use it. The fallback is a CSS-generated AG orb.
 
-- Accessibility and responsive design
-- Performance-conscious interactive experiences
-- Clear separation of public and private information
-- Evidence-based project descriptions
-- Human-reviewed publication
-- Manual Git commits and pushes
+## Deployment
 
-## Documentation
-
-Public implementation documentation will be maintained
-in the `docs/` directory as development progresses.
+Cloudflare deployment is planned; no Cloudflare credentials or deployment configuration are required for local development.
 
 ## License
 
-All rights reserved unless an explicit license is added.
-
-## Maintainer
-
-Adityaraj Gupta
+All rights reserved. No open-source license has been granted.
