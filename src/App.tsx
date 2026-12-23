@@ -18,6 +18,22 @@ function ScratchStar({ className = '' }: { className?: string }) {
   return <svg className={className} viewBox="0 0 200 200" aria-hidden="true"><path d="m101 5 22 59 58-31-29 59 43 36-62 2-13 63-27-53-59 32 27-59L6 85l63-4Z" fill="currentColor" stroke="#09080d" strokeWidth="8" strokeLinejoin="round"/></svg>;
 }
 
+type SlimeLinkProps = { label: string; href: string; tone: 'lime' | 'pink' | 'cyan' | 'orange'; onNavigate?: () => void; external?: boolean };
+
+function SlimeLink({ label, href, tone, onNavigate, external = false }: SlimeLinkProps) {
+  return <a className={`slime-link slime-link--${tone}`} href={href} onClick={onNavigate}
+    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+    <svg className="slime-link__shape" viewBox="0 0 200 86" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path className="slime-link__blob" d="M14 29 C8 12 32 7 52 13 C65 0 88 5 98 12 C120 2 143 7 151 16 C174 10 191 19 187 34 C200 49 184 60 166 61 C165 75 153 84 143 70 C127 76 113 66 104 72 C92 83 77 76 74 66 C55 74 43 67 37 62 C17 66 4 52 14 29Z"/>
+      <path className="slime-link__shine" d="M35 24 C49 16 59 18 68 20 M116 18 Q129 15 139 20"/>
+      <circle className="slime-link__drop slime-link__drop--a" cx="10" cy="11" r="5"/>
+      <circle className="slime-link__drop slime-link__drop--b" cx="190" cy="72" r="4"/>
+      <circle className="slime-link__drop slime-link__drop--c" cx="100" cy="82" r="3"/>
+    </svg>
+    <span className="slime-link__label">{label}{external && <span aria-hidden="true"> ↗</span>}</span>
+  </a>;
+}
+
 function SectionLabel({ children }: { children: string }) { return <span className="section-label"><span className="label-square"/> {children}</span>; }
 
 export default function App() {
@@ -28,7 +44,12 @@ export default function App() {
     <header className="header shell">
       <a className="brand" href="#top" aria-label="Adityaraj Gupta, back to top"><span className="brand-main">AG<span>!</span></span><span className="brand-small">ODD IDEAS<br/>REAL BUILDS</span></a>
       <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X size={20}/> : <Menu size={20}/>}<span>{menuOpen ? 'CLOSE' : 'MENU'}</span></button>
-      <nav id="main-nav" className={`navigation ${menuOpen ? 'navigation-open' : ''}`} aria-label="Primary navigation"><a href="#projects" onClick={() => setMenuOpen(false)}>THE EXPERIMENTS</a><a href="#about" onClick={() => setMenuOpen(false)}>THE PERSON</a><a href="#contact" onClick={() => setMenuOpen(false)}>MAKE CONTACT</a><a className="nav-github" href={github} target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={17}/></a></nav>
+      <nav id="main-nav" className={`navigation navigation--slime ${menuOpen ? 'navigation-open' : ''}`} aria-label="Primary navigation">
+        <SlimeLink label="EXPERIMENTS" href="#projects" tone="lime" onNavigate={() => setMenuOpen(false)}/>
+        <SlimeLink label="THE HUMAN" href="#about" tone="pink" onNavigate={() => setMenuOpen(false)}/>
+        <SlimeLink label="CONTACT" href="#contact" tone="cyan" onNavigate={() => setMenuOpen(false)}/>
+        <SlimeLink label="GITHUB" href={github} tone="orange" external onNavigate={() => setMenuOpen(false)}/>
+      </nav>
     </header>
 
     <main>
