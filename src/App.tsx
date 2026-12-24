@@ -1,4 +1,4 @@
-import { SharkMotion, useMotion, usePreference } from './motion';
+import { MotionEnabled } from './motion';
 import { useState, useEffect, useRef, useLayoutEffect, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Menu, X } from 'lucide-react';
@@ -26,9 +26,7 @@ export default function App() {
   const [pages, setPages] = useState<Pages>();
   const [failed, setFailed] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [reduced, setReduced] = useState(preference.matches);
-  const { mode, choose, paused } = useMotion(reduced);
-  const [enabled, toggle] = usePreference('undertow.shark');
+  const [paused, setPaused] = useState(preference.matches);
   const quiet = useRef(paused);
   useLayoutEffect(() => {
     quiet.current = paused;
@@ -51,7 +49,7 @@ export default function App() {
       setPath(route());
     }
     function reduce() {
-      setReduced(preference.matches);
+      setPaused(preference.matches);
     }
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') {
@@ -179,25 +177,10 @@ export default function App() {
             </svg>
             {nav}
           </nav>
-          <label className="motion" data-active={!paused}>
-            <span>Motion {paused ? 'off' : 'on'}</span>
-            <span aria-hidden="true">{mode} ▾</span>
-            <select
-              value={mode}
-              onChange={(e) => choose(e.target.value)}
-              aria-label={'Motion ' + (paused ? 'off' : 'on') + ' · preference'}
-            >
-              <option value="auto">Auto</option>
-              <option value="on">On</option>
-              <option value="off">Off</option>
-            </select>
-          </label>
         </div>
       </header>
       {!paused && <PointerEffects key={'pointer' + path} />}
-      <SharkMotion.Provider
-        value={{ enabled, toggle, reduced: mode === 'auto' && reduced, active: enabled && !paused }}
-      >
+      <MotionEnabled.Provider value={!paused}>
         <main id="main" tabIndex={-1} key={path}>
           {path === '/' ? (
             <Home />
@@ -212,7 +195,7 @@ export default function App() {
             <p>Loading…</p>
           )}
         </main>
-      </SharkMotion.Provider>
+      </MotionEnabled.Provider>
       <div className="sr" role="status">
         {active < 0 ? 'Page not found' : path === '/' ? 'Home' : path.slice(1).replace('/', ' ')}
       </div>

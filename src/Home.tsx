@@ -1,5 +1,5 @@
 import { useContext, useRef } from 'react';
-import { SharkMotion, useVisible } from './motion';
+import { MotionEnabled, useVisible } from './motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from './projects';
 export function Rows({ filter = 'All' }: { filter?: string }) {
@@ -23,7 +23,7 @@ export function Rows({ filter = 'All' }: { filter?: string }) {
 export function Shark() {
   const ref = useRef<HTMLDivElement>(null);
   const visible = useVisible(ref);
-  const { active } = useContext(SharkMotion);
+  const active = useContext(MotionEnabled);
   return (
     <div ref={ref} className="shark" data-swim={active && visible}>
       <div className="drift">

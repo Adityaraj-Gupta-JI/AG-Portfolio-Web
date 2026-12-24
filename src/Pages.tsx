@@ -1,6 +1,6 @@
 import { RainbowBurst } from './RainbowBurst';
-import { useCallback, useContext } from 'react';
-import { SharkMotion, useVisible } from './motion';
+import { useCallback } from 'react';
+import { useVisible } from './motion';
 import PocketArcade from './PocketArcade';
 import { stickers, rewards, useCollection } from './collectibles';
 import { useEffect, useRef, useState } from 'react';
@@ -103,7 +103,7 @@ function Lab({ paused }: { paused: boolean }) {
           </label>
           <div className="actions">
             <button disabled={paused} onClick={() => play(!running)}>
-              {paused ? 'Motion off' : running ? 'Pause' : 'Play'}
+              {paused ? 'Static view' : running ? 'Pause' : 'Play'}
             </button>
             <button
               onClick={() => {
@@ -132,7 +132,6 @@ function Lab({ paused }: { paused: boolean }) {
 }
 function Club({ paused }: { paused: boolean }) {
   const { found, local, unlock, reset } = useCollection();
-  const shark = useContext(SharkMotion);
   const tank = useRef<HTMLDivElement>(null);
   const inView = useVisible(tank);
   const [dog, reveal] = useState(false),
@@ -166,14 +165,6 @@ function Club({ paused }: { paused: boolean }) {
           </p>
           <div className="actions">
             <button
-              className="shark-mode"
-              aria-pressed={shark.enabled}
-              aria-describedby={paused ? 'suppression' : undefined}
-              onClick={shark.toggle}
-            >
-              Shark Mode {shark.enabled ? 'ON' : 'OFF'}
-            </button>
-            <button
               className="laser"
               onClick={() => {
                 if (!inView) tank.current?.scrollIntoView({ block: 'center' });
@@ -193,16 +184,6 @@ function Club({ paused }: { paused: boolean }) {
               {dog ? 'Close' : 'Open'} the den
             </button>
           </div>
-          {paused && (
-            <p id="suppression" role="status">
-              {shark.reduced
-                ? 'Auto follows your device’s reduced motion setting.'
-                : 'Global motion is off.'}{' '}
-              {shark.enabled
-                ? 'Choose On in the header to animate the shark.'
-                : 'Shark Mode is also off.'}
-            </p>
-          )}
           <div id="den" hidden={!dog}>
             {dog && (
               <div className="den">
