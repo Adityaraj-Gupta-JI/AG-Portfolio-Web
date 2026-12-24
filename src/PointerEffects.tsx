@@ -6,7 +6,7 @@ export function PointerEffects() {
     const layer = ref.current!,
       ctx = layer.getContext('2d');
     if (!ctx) return;
-    const fine = matchMedia('(any-pointer:fine)');
+    const fine = matchMedia('(pointer:fine)');
     type Point = { x: number; y: number; time: number };
     let points: Point[] = [],
       splash: Point | undefined,
@@ -73,7 +73,7 @@ export function PointerEffects() {
     }
     function pointer(e: PointerEvent) {
       if (!fine.matches || e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
-      const surface = e.target.closest('.shark,.optical,.lab canvas,.portrait');
+      const surface = e.target.closest('.shark[data-swim=true],.optical,.lab canvas,.portrait');
       const target = e.target.closest('a,button:enabled');
       if (art !== surface) {
         points = [];

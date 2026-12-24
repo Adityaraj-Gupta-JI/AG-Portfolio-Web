@@ -1,3 +1,5 @@
+import { useContext, useRef } from 'react';
+import { SharkMotion, useVisible } from './motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from './projects';
 export function Rows({ filter = 'All' }: { filter?: string }) {
@@ -19,14 +21,21 @@ export function Rows({ filter = 'All' }: { filter?: string }) {
   );
 }
 export function Shark() {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useVisible(ref);
+  const { active } = useContext(SharkMotion);
   return (
-    <img
-      className="shark"
-      width="1920"
-      height="823"
-      src="/tidal-field-shark.webp"
-      alt="A shark formed from curling turquoise surf and lime ink"
-    />
+    <div ref={ref} className="shark" data-swim={active && visible}>
+      <div className="drift">
+        <img
+          width="1920"
+          height="823"
+          src="/tidal-field-shark.webp"
+          alt="A shark formed from curling turquoise surf and lime ink"
+        />
+        <span className="current" aria-hidden="true" />
+      </div>
+    </div>
   );
 }
 export function Portrait() {

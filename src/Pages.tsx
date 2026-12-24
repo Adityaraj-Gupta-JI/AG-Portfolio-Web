@@ -1,3 +1,6 @@
+import { RainbowBurst } from './RainbowBurst';
+import { useCallback, useContext } from 'react';
+import { SharkMotion, useVisible } from './motion';
 import PocketArcade from './PocketArcade';
 import { stickers, rewards, useCollection } from './collectibles';
 import { useEffect, useRef, useState } from 'react';
@@ -40,6 +43,7 @@ function Lab({ paused }: { paused: boolean }) {
   const low = useRef(false);
   const ref = useRef<HTMLCanvasElement>(null),
     phase = useRef(0);
+  const visible = useVisible(ref);
   const [power, setPower] = useState(50),
     [running, play] = useState(false);
   useEffect(() => {
@@ -61,11 +65,11 @@ function Lab({ paused }: { paused: boolean }) {
         }
         c.stroke();
       }
-      if (running && !paused) frame = requestAnimationFrame(draw);
+      if (running && !paused && visible) frame = requestAnimationFrame(draw);
     }
     draw(0);
     return () => cancelAnimationFrame(frame);
-  }, [power, running, paused]);
+  }, [power, running, paused, visible]);
   return (
     <>
       <h1>Research lab</h1>
@@ -113,7 +117,9 @@ function Lab({ paused }: { paused: boolean }) {
           </div>
           <p role="status">
             {found.includes(rewards[1])
-              ? 'Current Cartographer unlocked in the Clubhouse.'
+              ? found.length === stickers.length + rewards.length
+                ? '✦ Full set! All six stickers collected.'
+                : 'Current Cartographer unlocked in the Clubhouse.'
               : 'For a sticker, map both extremes. Start at zero.'}
           </p>
           <a className="link" href="/archive/resolvex">
@@ -126,17 +132,32 @@ function Lab({ paused }: { paused: boolean }) {
 }
 function Club({ paused }: { paused: boolean }) {
   const { found, local, unlock, reset } = useCollection();
+  const shark = useContext(SharkMotion);
+  const tank = useRef<HTMLDivElement>(null);
+  const inView = useVisible(tank);
   const [dog, reveal] = useState(false),
     [pulse, fire] = useState(0),
     [confirming, confirm] = useState(false);
+  const clearBurst = useCallback(() => fire(0), []);
+  useEffect(() => {
+    if (!inView) fire(0);
+  }, [inView]);
+  const total = stickers.length + rewards.length;
+  const previous = useRef(found.length);
+  const [celebrating, celebrate] = useState(false);
+  useEffect(() => {
+    if (found.length === total && previous.current < total && !paused) celebrate(true);
+    if (paused || found.length < total) celebrate(false);
+    previous.current = found.length;
+  }, [found.length, total, paused]);
   return (
     <>
       <h1>Clubhouse</h1>
       <div className="split club">
         <div>
-          <div className="tank">
+          <div className="tank" ref={tank}>
             <Shark />
-            {pulse > 0 && !paused && <i key={pulse} />}
+            {pulse > 0 && inView && <RainbowBurst key={pulse} still={paused} clear={clearBurst} />}
           </div>
           <p aria-live="polite">
             {dog
@@ -144,10 +165,25 @@ function Club({ paused }: { paused: boolean }) {
               : 'The shark has not passed code review.'}
           </p>
           <div className="actions">
-            <button disabled={paused} onClick={() => fire(pulse + 1)}>
-              Shark mode {paused ? '· motion off' : ''}
+            <button
+              className="shark-mode"
+              aria-pressed={shark.enabled}
+              aria-describedby={paused ? 'suppression' : undefined}
+              onClick={shark.toggle}
+            >
+              Shark Mode {shark.enabled ? 'ON' : 'OFF'}
             </button>
             <button
+              className="laser"
+              onClick={() => {
+                if (!inView) tank.current?.scrollIntoView({ block: 'center' });
+                fire((n) => n + 1);
+              }}
+            >
+              Rainbow burst
+            </button>
+            <button
+              aria-controls="den"
               aria-expanded={dog}
               onClick={() => {
                 reveal(!dog);
@@ -157,17 +193,38 @@ function Club({ paused }: { paused: boolean }) {
               {dog ? 'Close' : 'Open'} the den
             </button>
           </div>
-          {dog && (
-            <img
-              width="420"
-              height="380"
-              src="/rad-dog-den.svg"
-              alt="Rad Dog perched on a lab notebook"
-            />
+          {paused && (
+            <p id="suppression" role="status">
+              {shark.reduced
+                ? 'Auto follows your device’s reduced motion setting.'
+                : 'Global motion is off.'}{' '}
+              {shark.enabled
+                ? 'Choose On in the header to animate the shark.'
+                : 'Shark Mode is also off.'}
+            </p>
           )}
+          <div id="den" hidden={!dog}>
+            {dog && (
+              <div className="den">
+                <img
+                  width="420"
+                  height="380"
+                  src="/rad-dog-den.svg"
+                  alt="Rad Dog perched on a lab notebook"
+                />
+                <p>
+                  <small>Rad Dog’s den</small>
+                  <br />
+                  The notebook is now a dog bed.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
         <aside>
-          <small aria-live="polite">Stickers / {found.length} of 6</small>
+          <small aria-live="polite">
+            Stickers / {found.length} of {total}
+          </small>
           <p>
             Pick a sticker to keep it.{' '}
             {local ? 'Only on this device.' : 'Storage unavailable. This visit only.'}
@@ -176,6 +233,7 @@ function Club({ paused }: { paused: boolean }) {
             <button
               key={name}
               className="sticker"
+              aria-label={name + (found.includes(name) ? ' collected' : ' add sticker')}
               aria-pressed={found.includes(name)}
               onClick={() => {
                 unlock(name);
@@ -197,12 +255,12 @@ function Club({ paused }: { paused: boolean }) {
                 <circle cx="52" cy="40" r={i * 6 + 6} />
                 <circle fill="white" cx="55" cy="37" r="4" />
               </svg>
-              {name} {found.includes(name) ? '✓' : '+'}
+              {name} <span aria-hidden="true">{found.includes(name) ? '✓' : '+'}</span>
             </button>
           ))}
           <div className="rewards">
             {rewards.map((id, i) => (
-              <p key={id}>
+              <p key={id} className={found.includes(id) ? 'earned' : 'locked'}>
                 {found.includes(id) ? (
                   <strong>
                     <svg width="58" height="50" viewBox="0 0 64 54" aria-hidden="true">
@@ -229,14 +287,23 @@ function Club({ paused }: { paused: boolean }) {
                   </strong>
                 ) : (
                   [
-                    'Play Ring Toss below or collect without playing.',
-                    'Explore both ends of the Lab intensity control.',
-                    'Who’s in the den?',
+                    'Ring Wrangler · Finish Ring Toss or use the alternative below.',
+                    'Current Cartographer · Try zero, then maximum intensity in the Lab.',
+                    'Den Detective · Who’s in the den?',
                   ][i]
                 )}
               </p>
             ))}
           </div>
+          {found.length === total && (
+            <p
+              className={celebrating ? 'complete cheer' : 'complete'}
+              role="status"
+              onAnimationEnd={() => celebrate(false)}
+            >
+              ✦ Full set! All six stickers collected.
+            </p>
+          )}
           {confirming ? (
             <div className="actions">
               <button

@@ -1,3 +1,4 @@
+import { SharkMotion, useMotion, usePreference } from './motion';
 import { useState, useEffect, useRef, useLayoutEffect, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Menu, X } from 'lucide-react';
@@ -26,27 +27,13 @@ export default function App() {
   const [failed, setFailed] = useState(false);
   const [menu, setMenu] = useState(false);
   const [reduced, setReduced] = useState(preference.matches);
-  const [off, setOff] = useState(() => {
-    try {
-      return localStorage.getItem('undertow.motion') === 'off';
-    } catch {
-      return false;
-    }
-  });
-  const paused = reduced || off;
+  const { mode, choose, paused } = useMotion(reduced);
+  const [enabled, toggle] = usePreference('undertow.shark');
   const quiet = useRef(paused);
   useLayoutEffect(() => {
     quiet.current = paused;
     if (paused) document.dispatchEvent(new Event('undertow:quiet'));
   }, [paused]);
-  function toggleMotion() {
-    setOff(!off);
-    try {
-      localStorage.setItem('undertow.motion', off ? 'on' : 'off');
-    } catch {
-      /* Session preference only */
-    }
-  }
   const canvas = useRef<HTMLCanvasElement>(null),
     trigger = useRef<HTMLButtonElement>(null);
   const cancel = useRef(() => {}),
@@ -139,7 +126,7 @@ export default function App() {
         setPath(next);
       });
     }
-    if (quiet.current || preference.matches || document.hidden) swap();
+    if (quiet.current || document.hidden) swap();
     else cancel.current = throwSlime(canvas.current!, box, swap);
   }
   const nav = links.map((n, i) => (
@@ -192,32 +179,40 @@ export default function App() {
             </svg>
             {nav}
           </nav>
-          <button
-            className="motion"
-            aria-pressed={!paused}
-            disabled={reduced}
-            title={reduced ? 'Reduced motion is enabled on your device' : undefined}
-            onClick={toggleMotion}
-          >
-            Motion {paused ? 'off' : 'on'}
-          </button>
+          <label className="motion" data-active={!paused}>
+            <span>Motion {paused ? 'off' : 'on'}</span>
+            <span aria-hidden="true">{mode} ▾</span>
+            <select
+              value={mode}
+              onChange={(e) => choose(e.target.value)}
+              aria-label={'Motion ' + (paused ? 'off' : 'on') + ' · preference'}
+            >
+              <option value="auto">Auto</option>
+              <option value="on">On</option>
+              <option value="off">Off</option>
+            </select>
+          </label>
         </div>
       </header>
       {!paused && <PointerEffects key={'pointer' + path} />}
-      <main id="main" tabIndex={-1} key={path}>
-        {path === '/' ? (
-          <Home />
-        ) : pages ? (
-          <pages.Page path={path} paused={paused} />
-        ) : failed ? (
-          <>
-            <h1>Page unavailable</h1>
-            <a href="/">Home</a>
-          </>
-        ) : (
-          <p>Loading…</p>
-        )}
-      </main>
+      <SharkMotion.Provider
+        value={{ enabled, toggle, reduced: mode === 'auto' && reduced, active: enabled && !paused }}
+      >
+        <main id="main" tabIndex={-1} key={path}>
+          {path === '/' ? (
+            <Home />
+          ) : pages ? (
+            <pages.Page path={path} paused={paused} />
+          ) : failed ? (
+            <>
+              <h1>Page unavailable</h1>
+              <a href="/">Home</a>
+            </>
+          ) : (
+            <p>Loading…</p>
+          )}
+        </main>
+      </SharkMotion.Provider>
       <div className="sr" role="status">
         {active < 0 ? 'Page not found' : path === '/' ? 'Home' : path.slice(1).replace('/', ' ')}
       </div>

@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { fish } from './aquarium';
 import { advance, createGame, pegs, pump, score, tip, type Game } from './ringPhysics';
 import './arcade.css';
 
-function paint(c: CanvasRenderingContext2D, g: Game, quiet: boolean) {
+type Water = { time: number; jets: number[] };
+const freshWater = (): Water => ({ time: 0, jets: [-1, -1] });
+function paint(c: CanvasRenderingContext2D, g: Game, quiet: boolean, water: Water) {
   c.setTransform(1.5, 0, 0, 1.5, 0, 0);
   c.clearRect(0, 0, 360, 300);
   c.lineCap = 'round';
@@ -27,6 +30,7 @@ function paint(c: CanvasRenderingContext2D, g: Game, quiet: boolean) {
     c.strokeStyle = '#a4ffff77';
     c.stroke();
   }
+  fish(c, water.time, water.jets);
   for (const [i, x] of pegs.entries()) {
     line('M' + x + ' ' + tip + 'V260 M' + (x - 21) + ' 260h42', '#081f31', 11);
     line('M' + x + ' ' + tip + 'V260 M' + (x - 21) + ' 260h42', '#f0e7d3', 6);
@@ -74,6 +78,7 @@ export default function PocketArcade({
     game = useRef<Game | null>(null);
   const [state, set] = useState<'ready' | 'running' | 'paused' | 'complete'>('ready');
   const [count, show] = useState(0);
+  const water = useRef(freshWater());
   const running = state === 'running';
   const reward = useRef(award);
   useEffect(() => {
@@ -101,16 +106,18 @@ export default function PocketArcade({
       ctx.clearRect(0, 0, 540, 450);
       return;
     }
-    paint(ctx, g, quiet);
+    paint(ctx, g, quiet, water.current);
     if (!running) return;
     let frame = 0,
       last = performance.now(),
       old = score(g);
     function loop(now: number) {
       if (!g) return;
-      advance(g, (now - last) / 1000);
+      const elapsed = Math.max(0, (now - last) / 1000);
+      advance(g, elapsed);
+      if (!quiet) water.current.time += Math.min(0.1, elapsed);
       last = now;
-      paint(ctx, g, quiet);
+      paint(ctx, g, quiet, water.current);
       const n = score(g);
       if (n !== old) {
         show(n);
@@ -127,7 +134,8 @@ export default function PocketArcade({
     return () => cancelAnimationFrame(frame);
   }, [running, quiet, state]);
   function jet(side: number) {
-    if (running && game.current) pump(game.current, side);
+    if (running && game.current && pump(game.current, side) && !quiet)
+      water.current.jets[side] = water.current.time;
   }
   return (
     <section
@@ -184,6 +192,7 @@ export default function PocketArcade({
           <button
             onClick={() => {
               game.current = null;
+              water.current = freshWater();
               show(0);
               set('ready');
             }}
@@ -212,7 +221,7 @@ export default function PocketArcade({
         </p>
 
         <p role="status">
-          {count} / 8 rings · {state === 'complete' ? 'Ring Wrangler unlocked!' : state}
+          {count} / 8 rings · {state === 'complete' ? 'Complete! Four on each peg.' : state}
         </p>
         <details>
           <summary>Collect without playing</summary>

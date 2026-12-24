@@ -468,32 +468,29 @@ input {
 .sticker:nth-of-type(2) svg {
   transform: rotate(16deg);
 }
+.tank:has(.shark[data-swim='true']) .drift::after {
+  content: '';
+  position: absolute;
+  inset: 4% 8%;
+  pointer-events: none;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  animation: eddy 0.42s ease-out both;
+}
+@keyframes eddy {
+  from {
+    opacity: 0.5;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
 .tank {
   position: relative;
   overflow: hidden;
   padding: 4% 0;
-}
-.tank i {
-  position: absolute;
-  left: 0;
-  top: 70%;
-  width: 100%;
-  height: 14px;
-  background: linear-gradient(var(--pink), var(--orange), var(--lime), var(--cyan), var(--violet));
-  animation: laser 0.8s both;
-  transform-origin: left;
-}
-@keyframes laser {
-  from {
-    transform: rotate(-5deg) scaleX(0);
-  }
-  65% {
-    transform: rotate(-15deg);
-  }
-  to {
-    transform: rotate(-25deg);
-    opacity: 0;
-  }
 }
 .lost svg {
   display: block;
@@ -677,11 +674,6 @@ input {
     width: 100%;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  nav svg {
-    transition: none;
-  }
-}
 .lines {
   width: 100%;
   margin-top: 60px;
@@ -711,4 +703,255 @@ input {
 }
 .pointer[width='0'] {
   display: none;
+}
+.drift {
+  position: relative;
+}
+.drift img {
+  width: 100%;
+  height: auto;
+}
+.shark[data-swim='true'] .drift {
+  animation: drift 6.8s ease-in-out infinite;
+}
+.shark[data-swim='true'] .current {
+  position: absolute;
+  top: 36%;
+  left: 14%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  box-shadow:
+    -14px 6px 0 -2px var(--bone),
+    9px -13px 0 -1px var(--cyan);
+  animation: rise 3.6s ease-out infinite;
+}
+.current::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  right: 0;
+  width: clamp(20px, 4vw, 54px);
+  height: 8px;
+  border-block: 1px solid var(--cyan);
+  border-radius: 60%;
+  transform: rotate(-9deg);
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(4px) rotate(0.35deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-0.5deg);
+  }
+}
+@keyframes rise {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(9px, -24px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .shark[data-swim='true'] img {
+    transition: translate 0.2s ease-out;
+  }
+  .shark[data-swim='true']:hover img {
+    translate: 3px -2px;
+  }
+}
+.club .actions {
+  gap: 12px;
+}
+.club .actions button {
+  padding-inline: 14px;
+}
+.club aside {
+  padding: clamp(16px, 1.6vw, 24px);
+}
+.club .sticker {
+  justify-content: flex-start;
+  gap: 18px;
+  font-size: 16px;
+  padding: 6px 12px;
+  border: 1px dashed #81a1a1;
+  text-align: left;
+}
+.club .sticker svg {
+  width: clamp(51px, 5vw, 74px);
+  flex: none;
+  filter: drop-shadow(2px 2px 0 var(--bone)) drop-shadow(-2px -2px 0 var(--bone));
+}
+.club .sticker[aria-pressed='true'] {
+  border: 1px solid var(--lime);
+  background: var(--lift);
+  color: var(--lime);
+}
+.club .sticker[aria-pressed='true'] svg {
+  transform: rotate(2deg);
+}
+#top:not(.still) .sticker svg {
+  transition: transform 0.24s cubic-bezier(0.16, 1.8, 0.5, 1);
+}
+.club .sticker:focus-visible {
+  outline-color: var(--lime);
+}
+.rewards .locked {
+  border-left: 2px solid #81a1a1;
+  padding-left: 12px;
+  text-wrap: pretty;
+}
+.rewards .earned svg {
+  flex: none;
+}
+#top:not(.still) .earned svg {
+  animation: peel 0.24s ease-out;
+}
+@keyframes peel {
+  from {
+    transform: translateY(-6px) rotate(-16deg) scale(0.78);
+  }
+  70% {
+    transform: rotate(5deg) scale(1.06);
+  }
+}
+#suppression {
+  color: var(--muted);
+  font-size: 16px;
+}
+@media (max-width: 1100px) {
+  .club .sticker {
+    gap: 10px;
+    padding-inline: 6px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .club .actions button {
+    min-height: 48px;
+  }
+  .row span,
+  .intro p {
+    text-wrap: pretty;
+  }
+}
+
+.motion {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 46px;
+  min-width: 106px;
+  border: 1px solid currentColor;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.motion[data-active='true'] {
+  color: var(--lime);
+}
+.motion span + span {
+  color: var(--bone);
+  text-transform: capitalize;
+}
+.motion select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+}
+.motion:has(select:focus-visible) {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+}
+.motion select:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 370px) {
+  .brand {
+    min-width: 60px;
+  }
+  .brand span {
+    display: none;
+  }
+}
+.burst {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.splashing {
+  animation: ink-flight 960ms ease-out both;
+}
+.splashing path[stroke-linecap] {
+  stroke-dasharray: 600;
+  animation: ink-draw 0.54s ease-out both;
+}
+@keyframes ink-draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ink-flight {
+  from {
+    opacity: 0;
+    transform: translateY(12%) scale(0.68);
+  }
+  22% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-3%) scale(1.03);
+  }
+}
+.den {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  border-block: 1px dashed var(--cyan);
+}
+.den img {
+  width: clamp(105px, 35%, 235px);
+}
+.den p {
+  font-size: 16px;
+}
+.complete {
+  font-weight: bold;
+  color: var(--lime);
+  padding: 12px 0;
+  border-block: 2px solid var(--pink);
+}
+#top:not(.still) :is(.den, .cheer) {
+  animation: land 0.28s ease-out both;
+}
+@keyframes land {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px) rotate(-1deg);
+  }
+  70% {
+    transform: translateY(-2px);
+  }
 }
