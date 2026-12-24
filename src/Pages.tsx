@@ -1,0 +1,353 @@
+import { useEffect, useRef, useState } from 'react';
+import { github, projects } from './projects';
+import { Curve, Portrait, Rows, Shark } from './Home';
+
+function Archive() {
+  const [filter, set] = useState('All');
+  return (
+    <>
+      <h1>Archive</h1>
+      <div className="actions">
+        {['All', ...projects.map((p) => p.discipline)].map((f) => (
+          <button key={f} aria-pressed={filter === f} onClick={() => set(f)}>
+            {f}
+          </button>
+        ))}
+      </div>
+      <div className="split archive">
+        <aside>
+          <small>Specimen index / 01–04</small>
+          <Shark />
+          <a className="link" href={github + '?tab=repositories'}>
+            All repositories ↗
+          </a>
+        </aside>
+        <Rows filter={filter} />
+      </div>
+    </>
+  );
+}
+const implementation = [
+  'The Go pipeline maps a Windows environment into a canonical profile and translates paths into a Linux migration package.',
+  'The repository lays out a research plan for finite tile systems and program termination. It documents the questions and proposed methods.',
+  'The experimental multitenant workspace brings database connections, schema exploration and SQL queries into a single interface.',
+  'Browser nodes sign transactions, track unspent outputs, run proof of work and validate blocks.',
+];
+function Lab({ paused }: { paused: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null),
+    phase = useRef(0);
+  const [power, setPower] = useState(50),
+    [running, play] = useState(false);
+  useEffect(() => {
+    const c = ref.current!.getContext('2d')!;
+    let frame = 0,
+      last = 0;
+    function draw(time: number) {
+      if (last) phase.current += Math.min(50, time - last) * 0.001;
+      last = time;
+      c.clearRect(0, 0, 900, 600);
+      for (let j = 0; j < 52; j++) {
+        c.beginPath();
+        c.strokeStyle = j % 2 ? '#35e0ff' : '#996cff';
+        c.lineWidth = 3;
+        for (let x = 0; x <= 900; x += 4) {
+          const t = phase.current;
+          const wave = Math.sin(0.014 * x + j * 0.075 + t) + Math.sin(0.019 * x - j * 0.1 - t);
+          c.lineTo(x, 108 + j * 7.4 + power * 0.52 * wave);
+        }
+        c.stroke();
+      }
+      if (running && !paused) frame = requestAnimationFrame(draw);
+    }
+    draw(0);
+    return () => cancelAnimationFrame(frame);
+  }, [power, running, paused]);
+  return (
+    <>
+      <h1>Research lab</h1>
+      <div className="split lab">
+        <canvas
+          ref={ref}
+          width="900"
+          height="600"
+          role="img"
+          aria-label="Two sine waves added across rows of cyan and violet lines"
+        />
+        <div>
+          <small>Visual experiment / 01</small>
+          <h2>Current field</h2>
+          <p>
+            Each line adds two sine waves. Peaks reinforce one another. A peak and a matching trough
+            cancel out. Turn intensity down to zero to see the underlying grid.
+          </p>
+          <label>
+            Intensity · {power}
+            <input type="range" value={power} onChange={(e) => setPower(+e.target.value)} />
+          </label>
+          <div className="actions">
+            <button disabled={paused} onClick={() => play(!running)}>
+              {paused ? 'Motion off' : running ? 'Pause' : 'Play'}
+            </button>
+            <button
+              onClick={() => {
+                phase.current = 0;
+                play(false);
+                setPower(50);
+              }}
+            >
+              Reset
+            </button>
+          </div>
+          <a className="link" href="/archive/resolvex">
+            Research plan · ResolveX ↗
+          </a>
+        </div>
+      </div>
+    </>
+  );
+}
+const stickers = ['Fin mail', 'Cosmic egg', 'Swamp eye'];
+const key = 'undertow.stickers';
+function read() {
+  try {
+    const data: unknown = JSON.parse(localStorage.getItem(key) || '[]');
+    if (Array.isArray(data) && data.length <= 3 && data.every((item) => stickers.includes(item)))
+      return [...new Set<string>(data)];
+  } catch {
+    /* Storage is optional. */
+  }
+  return [];
+}
+function Club({ paused }: { paused: boolean }) {
+  const [found, collect] = useState(read),
+    [dog, reveal] = useState(false),
+    [pulse, fire] = useState(0),
+    [local, save] = useState(true);
+  function update(items: string[]) {
+    collect(items);
+    try {
+      localStorage.setItem(key, JSON.stringify(items));
+    } catch {
+      save(false);
+    }
+  }
+  return (
+    <>
+      <h1>Clubhouse</h1>
+      <div className="split club">
+        <div>
+          <div className="tank">
+            <Shark />
+            {pulse > 0 && !paused && <i key={pulse} />}
+          </div>
+          <p aria-live="polite">
+            {dog
+              ? 'Found the dog. The shark remains in charge.'
+              : 'The shark has not passed code review.'}
+          </p>
+          <div className="actions">
+            <button disabled={paused} onClick={() => fire(pulse + 1)}>
+              Shark mode {paused ? '· motion off' : ''}
+            </button>
+            <button aria-expanded={dog} onClick={() => reveal(!dog)}>
+              {dog ? 'Close' : 'Open'} the den
+            </button>
+          </div>
+          {dog && (
+            <img
+              width="420"
+              height="380"
+              src="/rad-dog-den.svg"
+              alt="Rad Dog perched on a lab notebook"
+            />
+          )}
+        </div>
+        <aside>
+          <small aria-live="polite">Stickers / {found.length} of 3</small>
+          <p>
+            Pick a sticker to keep it.{' '}
+            {local ? 'Only on this device.' : 'Storage unavailable. This visit only.'}
+          </p>
+          {stickers.map((name, i) => (
+            <button
+              key={name}
+              className="sticker"
+              aria-pressed={found.includes(name)}
+              onClick={() => {
+                if (!found.includes(name)) update([...found, name]);
+              }}
+            >
+              <svg viewBox="0 0 100 80" aria-hidden="true">
+                <path
+                  stroke="#101217"
+                  strokeWidth="4"
+                  fill={['#35e0ff', '#ff7a1a', '#c8ff2e'][i]}
+                  d={
+                    [
+                      'M4 65Q34 60 38 8Q85 16 80 57L96 70Z',
+                      'M8 44Q0 18 37 22Q66 -14 85 27Q117 65 67 62Q37 91 8 44Z',
+                      'M4 42Q50 -23 96 42Q50 109 4 42Z',
+                    ][i]
+                  }
+                />
+                <circle cx="52" cy="40" r={i * 6 + 6} />
+                <circle fill="white" cx="55" cy="37" r="4" />
+              </svg>
+              {name} {found.includes(name) ? '✓' : '+'}
+            </button>
+          ))}
+          <button onClick={() => update([])}>Reset stickers</button>
+        </aside>
+      </div>
+    </>
+  );
+}
+function About() {
+  const [step, set] = useState(0);
+  return (
+    <>
+      <h1>About</h1>
+      <div className="split">
+        <Portrait />
+        <div>
+          <h2>Adityaraj Gupta</h2>
+          <p>
+            I’m interested in what happens when an abstract question meets a working system. How
+            much of a Windows setup can travel to Linux? What does a browser have to remember to
+            check a transaction?
+          </p>
+          <p>
+            Engineering gives me a way to test those ideas. Research helps me describe what the
+            tests leave open.
+          </p>
+          <div className="actions">
+            {['Build', 'Break', 'Repeat'].map((n, i) => (
+              <button key={n} aria-pressed={step === i} onClick={() => set(i)}>
+                {n}
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite">
+            {
+              [
+                'Turn a question into a working experiment.',
+                'Test assumptions. Find out what fails and why.',
+                'Keep what holds up. Rework what does not.',
+              ][step]
+            }
+          </p>
+          <a className="link" href="/archive">
+            Explore my projects ↗
+          </a>
+        </div>
+      </div>
+      <Curve />
+    </>
+  );
+}
+function Content({ path, paused }: { path: string; paused: boolean }) {
+  const project = projects.find((p) => path === '/archive/' + p.title.toLowerCase());
+  if (project)
+    return (
+      <article className={project.skin}>
+        <small>
+          {project.discipline} / {project.year}
+        </small>
+        <h1>{project.title}</h1>
+        {['Problem', 'Approach', 'Implementation', 'Limitations'].map((label, i) => (
+          <section key={label}>
+            <h2>{label}</h2>
+            <p>
+              {
+                [
+                  project.question,
+                  project.approach,
+                  implementation[+project.number - 1],
+                  project.boundary,
+                ][i]
+              }
+            </p>
+          </section>
+        ))}
+        <div className="actions">
+          <a href={project.href}>Evidence · GitHub README ↗</a>
+          <a href="/archive">Back to archive</a>
+        </div>
+      </article>
+    );
+  switch (path) {
+    case '/archive':
+      return <Archive />;
+    case '/lab':
+      return <Lab paused={paused} />;
+    case '/about':
+      return <About />;
+    case '/clubhouse':
+      return <Club paused={paused} />;
+    case '/contact':
+      return (
+        <div className="contact">
+          <small>Contact / Adityaraj Gupta</small>
+          <h1>Get in touch</h1>
+          <p>
+            For questions about a project, find its repository on GitHub. Include what you tried and
+            what happened.
+          </p>
+          <div className="actions">
+            <a href={github}>GitHub profile ↗</a>
+            <a href="/archive">Find a project</a>
+          </div>
+          <svg className="lines" viewBox="0 0 1000 210" aria-hidden="true">
+            {Array.from({ length: 14 }, (_, i) => (
+              <path
+                key={i}
+                transform={'translate(0 ' + i * 5 + ')'}
+                fill="none"
+                stroke={i % 3 === 0 ? '#35e0ff' : '#1b656c'}
+                strokeWidth="3"
+                d="M0 120Q130 12 320 88T600 48L555 112Q685 102 800 38L752 90Q900 12 1000 24"
+              />
+            ))}
+          </svg>
+        </div>
+      );
+    default:
+      return (
+        <div className="lost">
+          <small>404 / Page not found</small>
+          <h1>Wrong current.</h1>
+          <svg
+            viewBox="0 0 400 240"
+            role="img"
+            aria-label="Three-eyed slime monster with crooked fangs"
+          >
+            <path
+              fill="#c8ff2e"
+              stroke="#763cff"
+              strokeWidth="8"
+              d="M22 130Q-12 55 91 60Q130 -40 210 50Q351 -27 360 90Q424 166 340 157Q302 149 306 210Q275 257 257 185Q212 152 200 185Q143 224 135 161Q90 134 82 204Q48 249 46 157Z"
+            />
+            {[106, 194, 282].map((x, i) => (
+              <g key={x} transform={'translate(' + x + ' ' + (i === 1 ? 64 : 94) + ')'}>
+                <circle r="35" fill="#f0e7d3" />
+                <circle r="21" cx="9" />
+              </g>
+            ))}
+            <path d="M135 115Q193 137 250 115Q221 206 135 115" />
+            <path fill="white" d="M159 123L180 126L171 148ZM213 126L230 121L223 149Z" />
+          </svg>
+          <div className="actions">
+            <a href="/">Home</a>
+            <a href="/archive">Archive</a>
+          </div>
+        </div>
+      );
+  }
+}
+export function Page(props: { path: string; paused: boolean }) {
+  return (
+    <div className="wrap page">
+      <Content {...props} />
+    </div>
+  );
+}

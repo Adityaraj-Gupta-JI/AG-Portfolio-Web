@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" role="img" aria-label="Rad Dog sitting proudly on a lab notebook, wearing a backwards pink cap and cyan sunglasses">
+  <title>Rad Dog — den, sitting on the lab notebook (original)</title>
+  <!-- the notebook he is sitting on (the secret's visual tell) -->
+  <rect x="118" y="318" width="184" height="34" rx="6" fill="#f0e7d3" stroke="#14161a" stroke-width="5"/>
+  <path d="M132 330 H288 M132 341 H288" stroke="#0e7d99" stroke-width="3"/>
+  <!-- body -->
+  <path d="M214 342 C150 342 118 318 118 284 C118 250 158 228 214 228 C270 228 310 250 310 284 C310 318 278 342 214 342 Z" fill="#1b1e25" stroke="#14161a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M118 284 C118 250 158 228 214 228 C270 228 310 250 310 284 C310 300 296 312 214 312 C132 312 118 300 118 284 Z" fill="#35e0ff" opacity=".9"/>
+  <path d="M196 252 L222 276 L198 276 L216 306 L186 278 L208 278 Z" fill="#c8ff2e" stroke="#14161a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- head + ears -->
+  <path d="M214 48 C268 48 300 92 300 140 C300 196 264 226 214 226 C164 226 128 196 128 140 C128 92 160 48 214 48 Z" fill="#f0b26b" stroke="#14161a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M142 92 C112 104 104 148 120 182 C132 206 156 200 158 170 C159 140 154 106 142 92 Z" fill="#8a5527" stroke="#14161a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M286 92 C316 104 324 148 308 182 C296 206 272 200 270 170 C269 140 274 106 286 92 Z" fill="#8a5527" stroke="#14161a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- backwards cap -->
+  <path d="M140 92 C146 44 182 24 214 24 C248 24 282 46 288 92 C250 74 178 74 140 92 Z" fill="#ff3d8a" stroke="#14161a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M288 88 C316 84 338 94 346 108 C330 118 304 114 288 104 Z" fill="#ff3d8a" stroke="#14161a" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="214" cy="26" r="9" fill="#c8ff2e" stroke="#14161a" stroke-width="4"/>
+  <!-- sunglasses -->
+  <g stroke="#14161a" stroke-width="5">
+    <rect x="146" y="118" width="56" height="38" rx="14" fill="#35e0ff"/>
+    <rect x="226" y="118" width="56" height="38" rx="14" fill="#35e0ff"/>
+    <path d="M202 132 C210 126 218 126 226 132" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M158 146 L178 126 M238 146 L258 126" stroke="#f0e7d3" stroke-width="6" stroke-linecap="round"/>
+  <!-- snout, nose, grin, tongue -->
+  <ellipse cx="214" cy="184" rx="46" ry="32" fill="#ffd9a3" stroke="#14161a" stroke-width="5"/>
+  <path d="M198 168 C206 160 222 160 230 168 C230 180 222 188 214 188 C206 188 198 180 198 168 Z" fill="#14161a"/>
+  <path d="M214 188 L214 200 M214 200 C204 212 188 214 178 206 M214 200 C224 212 240 214 250 206" fill="none" stroke="#14161a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M202 212 C200 228 206 238 214 238 C222 238 228 228 226 212 C218 218 210 218 202 212 Z" fill="#ff3d8a" stroke="#14161a" stroke-width="4" stroke-linejoin="round"/>
+  <!-- collar -->
+  <path d="M178 222 C196 236 232 236 250 222 L256 244 C232 260 196 260 172 244 Z" fill="#c8ff2e" stroke="#14161a" stroke-width="5" stroke-linejoin="round"/>
+</svg>
