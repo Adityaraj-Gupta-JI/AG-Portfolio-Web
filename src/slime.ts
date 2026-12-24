@@ -29,8 +29,13 @@ export function throwSlime(canvas: HTMLCanvasElement, origin: DOMRect, swap: () 
     cancelAnimationFrame(frame);
     window.removeEventListener('resize', finish);
     document.removeEventListener('visibilitychange', finish);
+    document.removeEventListener('undertow:quiet', quiet);
     canvas.width = 0;
     canvas.height = 0;
+  }
+  function quiet() {
+    clear();
+    queueMicrotask(commit);
   }
   function finish() {
     clear();
@@ -125,6 +130,7 @@ export function throwSlime(canvas: HTMLCanvasElement, origin: DOMRect, swap: () 
   }
   window.addEventListener('resize', finish);
   document.addEventListener('visibilitychange', finish);
+  document.addEventListener('undertow:quiet', quiet);
   frame = requestAnimationFrame(tick);
   return clear;
 }

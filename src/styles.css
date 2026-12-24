@@ -206,7 +206,7 @@ h2,
 .curve {
   font: 900 clamp(68px, 6.1vw, 96px)/1 var(--display);
   text-transform: uppercase;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 h1,
 h2 {
@@ -226,7 +226,7 @@ h2 {
 .hero h1 {
   align-self: center;
   font-size: min(9.2vw, 144px);
-  line-height: 0.96;
+  line-height: 0.99;
   margin: 0;
   transform: rotate(-2deg);
 }
@@ -244,7 +244,7 @@ h2 {
   padding-left: 4%;
 }
 .hero span {
-  font-size: 0.74em;
+  font-size: 0.72em;
 }
 img {
   display: block;
@@ -265,7 +265,7 @@ img {
 .intro p {
   max-width: 540px;
   margin: 0 0 32px;
-  font-size: 20px;
+  font-size: 18px;
   color: var(--bone);
 }
 .actions {
@@ -506,6 +506,17 @@ input {
 .lost .actions {
   justify-content: center;
 }
+@media (hover: hover) and (pointer: fine) {
+  #top:not(.still) :is(.actions a, button:not(:disabled), .row svg) {
+    transition: transform 160ms ease-out;
+  }
+  #top:not(.still) :is(.actions a, button:not(:disabled)):hover {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+  #top:not(.still) .row:hover svg {
+    transform: rotate(12deg);
+  }
+}
 .still * {
   transition: none;
   animation: none;
@@ -608,7 +619,7 @@ input {
     font-size: 28px;
   }
   .brand span {
-    font-size: 10px;
+    font-size: 11px;
   }
   .bar {
     gap: 8px;
@@ -690,4 +701,14 @@ input {
 }
 .hero {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.pointer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pointer[width='0'] {
+  display: none;
 }

@@ -1,3 +1,5 @@
+import PocketArcade from './PocketArcade';
+import { stickers, rewards, useCollection } from './collectibles';
 import { useEffect, useRef, useState } from 'react';
 import { github, projects } from './projects';
 import { Curve, Portrait, Rows, Shark } from './Home';
@@ -34,6 +36,8 @@ const implementation = [
   'Browser nodes sign transactions, track unspent outputs, run proof of work and validate blocks.',
 ];
 function Lab({ paused }: { paused: boolean }) {
+  const { found, unlock } = useCollection();
+  const low = useRef(false);
   const ref = useRef<HTMLCanvasElement>(null),
     phase = useRef(0);
   const [power, setPower] = useState(50),
@@ -82,7 +86,16 @@ function Lab({ paused }: { paused: boolean }) {
           </p>
           <label>
             Intensity · {power}
-            <input type="range" value={power} onChange={(e) => setPower(+e.target.value)} />
+            <input
+              type="range"
+              value={power}
+              onChange={(e) => {
+                const n = +e.target.value;
+                setPower(n);
+                if (!n) low.current = true;
+                if (low.current && n === 100) unlock(rewards[1]);
+              }}
+            />
           </label>
           <div className="actions">
             <button disabled={paused} onClick={() => play(!running)}>
@@ -98,6 +111,11 @@ function Lab({ paused }: { paused: boolean }) {
               Reset
             </button>
           </div>
+          <p role="status">
+            {found.includes(rewards[1])
+              ? 'Current Cartographer unlocked in the Clubhouse.'
+              : 'For a sticker, map both extremes. Start at zero.'}
+          </p>
           <a className="link" href="/archive/resolvex">
             Research plan · ResolveX ↗
           </a>
@@ -106,31 +124,11 @@ function Lab({ paused }: { paused: boolean }) {
     </>
   );
 }
-const stickers = ['Fin mail', 'Cosmic egg', 'Swamp eye'];
-const key = 'undertow.stickers';
-function read() {
-  try {
-    const data: unknown = JSON.parse(localStorage.getItem(key) || '[]');
-    if (Array.isArray(data) && data.length <= 3 && data.every((item) => stickers.includes(item)))
-      return [...new Set<string>(data)];
-  } catch {
-    /* Storage is optional. */
-  }
-  return [];
-}
 function Club({ paused }: { paused: boolean }) {
-  const [found, collect] = useState(read),
-    [dog, reveal] = useState(false),
+  const { found, local, unlock, reset } = useCollection();
+  const [dog, reveal] = useState(false),
     [pulse, fire] = useState(0),
-    [local, save] = useState(true);
-  function update(items: string[]) {
-    collect(items);
-    try {
-      localStorage.setItem(key, JSON.stringify(items));
-    } catch {
-      save(false);
-    }
-  }
+    [confirming, confirm] = useState(false);
   return (
     <>
       <h1>Clubhouse</h1>
@@ -149,7 +147,13 @@ function Club({ paused }: { paused: boolean }) {
             <button disabled={paused} onClick={() => fire(pulse + 1)}>
               Shark mode {paused ? '· motion off' : ''}
             </button>
-            <button aria-expanded={dog} onClick={() => reveal(!dog)}>
+            <button
+              aria-expanded={dog}
+              onClick={() => {
+                reveal(!dog);
+                if (!dog) unlock(rewards[2]);
+              }}
+            >
               {dog ? 'Close' : 'Open'} the den
             </button>
           </div>
@@ -163,7 +167,7 @@ function Club({ paused }: { paused: boolean }) {
           )}
         </div>
         <aside>
-          <small aria-live="polite">Stickers / {found.length} of 3</small>
+          <small aria-live="polite">Stickers / {found.length} of 6</small>
           <p>
             Pick a sticker to keep it.{' '}
             {local ? 'Only on this device.' : 'Storage unavailable. This visit only.'}
@@ -174,7 +178,7 @@ function Club({ paused }: { paused: boolean }) {
               className="sticker"
               aria-pressed={found.includes(name)}
               onClick={() => {
-                if (!found.includes(name)) update([...found, name]);
+                unlock(name);
               }}
             >
               <svg viewBox="0 0 100 80" aria-hidden="true">
@@ -196,9 +200,65 @@ function Club({ paused }: { paused: boolean }) {
               {name} {found.includes(name) ? '✓' : '+'}
             </button>
           ))}
-          <button onClick={() => update([])}>Reset stickers</button>
+          <div className="rewards">
+            {rewards.map((id, i) => (
+              <p key={id}>
+                {found.includes(id) ? (
+                  <strong>
+                    <svg width="58" height="50" viewBox="0 0 64 54" aria-hidden="true">
+                      <path
+                        d="M3 23L12 18L11 7L25 10L35 2L43 10L58 9L55 22L62 30L51 38L50 49L35 45L23 52L16 41L4 43L7 31Z"
+                        fill={['#ff7a1a', '#35e0ff', '#c8ff2e'][i]}
+                        stroke="#f0e7d3"
+                        strokeWidth="2"
+                      />
+                      <path
+                        fill="none"
+                        stroke="#121419"
+                        strokeWidth="4"
+                        d={
+                          [
+                            'M30 12v30 M16 24a15 6 0 1 0 30 0a15 6 0 1 0 -30 0',
+                            'M14 24q8 -13 16 0t17 0 M14 32q8 -13 16 0t17 0',
+                            'M18 17l9 6h10l9 -6 -3 16 -11 7 -11 -7Z M29 31h6',
+                          ][i]
+                        }
+                      />
+                    </svg>
+                    ✓ {id}
+                  </strong>
+                ) : (
+                  [
+                    'Play Ring Toss below or collect without playing.',
+                    'Explore both ends of the Lab intensity control.',
+                    'Who’s in the den?',
+                  ][i]
+                )}
+              </p>
+            ))}
+          </div>
+          {confirming ? (
+            <div className="actions">
+              <button
+                onClick={() => {
+                  reset();
+                  confirm(false);
+                }}
+              >
+                Confirm reset
+              </button>
+              <button onClick={() => confirm(false)}>Cancel</button>
+            </div>
+          ) : (
+            <button onClick={() => confirm(true)}>Reset stickers</button>
+          )}
         </aside>
       </div>
+      <PocketArcade
+        claimed={found.includes(rewards[0])}
+        quiet={paused}
+        award={() => unlock(rewards[0])}
+      />
     </>
   );
 }

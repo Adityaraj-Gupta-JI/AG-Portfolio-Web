@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useLayoutEffect, type MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Menu, X } from 'lucide-react';
+import { PointerEffects } from './PointerEffects';
 import { throwSlime } from './slime';
 import { github } from './projects';
 import { Home } from './Home';
@@ -24,7 +25,28 @@ export default function App() {
   const [pages, setPages] = useState<Pages>();
   const [failed, setFailed] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [paused, setPaused] = useState(preference.matches);
+  const [reduced, setReduced] = useState(preference.matches);
+  const [off, setOff] = useState(() => {
+    try {
+      return localStorage.getItem('undertow.motion') === 'off';
+    } catch {
+      return false;
+    }
+  });
+  const paused = reduced || off;
+  const quiet = useRef(paused);
+  useLayoutEffect(() => {
+    quiet.current = paused;
+    if (paused) document.dispatchEvent(new Event('undertow:quiet'));
+  }, [paused]);
+  function toggleMotion() {
+    setOff(!off);
+    try {
+      localStorage.setItem('undertow.motion', off ? 'on' : 'off');
+    } catch {
+      /* Session preference only */
+    }
+  }
   const canvas = useRef<HTMLCanvasElement>(null),
     trigger = useRef<HTMLButtonElement>(null);
   const cancel = useRef(() => {}),
@@ -42,7 +64,7 @@ export default function App() {
       setPath(route());
     }
     function reduce() {
-      setPaused(preference.matches);
+      setReduced(preference.matches);
     }
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') {
@@ -117,7 +139,7 @@ export default function App() {
         setPath(next);
       });
     }
-    if (paused || document.hidden) swap();
+    if (quiet.current || preference.matches || document.hidden) swap();
     else cancel.current = throwSlime(canvas.current!, box, swap);
   }
   const nav = links.map((n, i) => (
@@ -170,11 +192,18 @@ export default function App() {
             </svg>
             {nav}
           </nav>
-          <button className="motion" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+          <button
+            className="motion"
+            aria-pressed={!paused}
+            disabled={reduced}
+            title={reduced ? 'Reduced motion is enabled on your device' : undefined}
+            onClick={toggleMotion}
+          >
             Motion {paused ? 'off' : 'on'}
           </button>
         </div>
       </header>
+      {!paused && <PointerEffects key={'pointer' + path} />}
       <main id="main" tabIndex={-1} key={path}>
         {path === '/' ? (
           <Home />
