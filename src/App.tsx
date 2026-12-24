@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Github, Menu, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Github, Menu, X, ExternalLink } from 'lucide-react';
 import './styles.css';
 
 const github = 'https://github.com/Adityaraj-Gupta-JI';
 const projects = [
-  { number: '01', title: 'TRANSOS', discipline: 'GO / SYSTEMS', year: 'IN PROGRESS', pitch: 'MOVE THE MACHINE. KEEP THE FEEL.', description: 'Exploring how Windows environment information can be captured and translated into Linux-oriented configuration artifacts. Native Linux application is future work.', href: `${github}/TransOS`, skin: 'acid' },
-  { number: '02', title: 'RESOLVEX', discipline: 'RUST / COMPUTATION', year: 'RESEARCH', pitch: 'HOW FAR CAN A PROOF TAKE US?', description: 'Proof-guided investigations into Post Correspondence Problem instances and program termination, with the limits of decidability kept in view.', href: `${github}/ResolveX-Research`, skin: 'pink' },
-  { number: '03', title: 'SUBSTRATA', discipline: 'TYPESCRIPT / DATA', year: 'EXPERIMENTAL', pitch: 'DATA HAS MORE THAN ONE SHAPE.', description: 'Exploring multitenant data architecture and developer-facing database tooling.', href: `${github}/SubStrata-Engine`, skin: 'blue' },
-  { number: '04', title: 'NOVACHAIN', discipline: 'JAVASCRIPT / WEB3', year: 'PROTOTYPE', pitch: 'BREAK OPEN THE BLACK BOX.', description: 'A browser-based environment for exploring blockchain and consensus concepts through interaction.', href: `${github}/NovaChain`, skin: 'orange' },
+  { number: '01', title: 'TRANSOS', discipline: 'GO / SYSTEMS', year: 'IN PROGRESS', pitch: 'MOVE THE MACHINE. KEEP THE FEEL.', description: 'Exploring how Windows environment information can be captured and translated into Linux-oriented configuration artifacts. Native Linux application is future work.', href: `${github}/TransOS`, skin: 'acid', question: 'Can a machine environment be described in a way another system can understand?', approach: 'Capture Windows environment details and translate them into portable configuration artifacts.', boundary: 'Native Linux apply is not implemented.' },
+  { number: '02', title: 'RESOLVEX', discipline: 'RUST / COMPUTATION', year: 'RESEARCH', pitch: 'HOW FAR CAN A PROOF TAKE US?', description: 'Proof-guided investigations into Post Correspondence Problem instances and program termination, with the limits of decidability kept in view.', href: `${github}/ResolveX-Research`, skin: 'pink', question: 'Where does computational proof stop being possible?', approach: 'Investigate PCP instances and termination questions with proof-guided Rust experiments.', boundary: 'Exploration is not a general decision procedure.' },
+  { number: '03', title: 'SUBSTRATA', discipline: 'TYPESCRIPT / DATA', year: 'EXPERIMENTAL', pitch: 'DATA HAS MORE THAN ONE SHAPE.', description: 'Exploring multitenant data architecture and developer-facing database tooling.', href: `${github}/SubStrata-Engine`, skin: 'blue', question: 'How flexible can data structures be without hiding their costs?', approach: 'Explore multitenant data models and developer-facing database tools.', boundary: 'Experimental engineering; not a production database claim.' },
+  { number: '04', title: 'NOVACHAIN', discipline: 'JAVASCRIPT / WEB3', year: 'PROTOTYPE', pitch: 'BREAK OPEN THE BLACK BOX.', description: 'A browser-based environment for exploring blockchain and consensus concepts through interaction.', href: `${github}/NovaChain`, skin: 'orange', question: 'Can complex blockchain ideas become understandable through interaction?', approach: 'Build a browser-based environment for exploring blockchain and consensus behavior.', boundary: 'Educational prototype, not a live financial network.' },
 ];
 
 function SlimeMark({ className = '' }: { className?: string }) {
@@ -84,9 +84,11 @@ function SectionLabel({ children }: { children: string }) { return <span classNa
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeProject, setActiveProject] = useState<string | null>(null);
+  const [channel, setChannel] = useState<'BUILD' | 'BREAK' | 'REPEAT'>('BUILD');
   return <div className="site" id="top">
     <a className="skip-link" href="#projects">Skip to projects</a>
-    <div className="signal"><span>YOU ARE NOW ENTERING THE PERSONAL FREQUENCY</span><span>✳ NO BORING PIXELS ALLOWED ✳</span></div>
+    <div className="signal"><span>YOU ARE NOW ENTERING THE PERSONAL FREQUENCY</span><span>✳ INDEPENDENT WORK / OPEN QUESTIONS ✳</span></div>
     <header className="header shell">
       <a className="brand" href="#top" aria-label="Adityaraj Gupta, back to top"><span className="brand-main">AG<span>!</span></span><span className="brand-small">ODD IDEAS<br/>REAL BUILDS</span></a>
       <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <X size={20}/> : <Menu size={20}/>}<span>{menuOpen ? 'CLOSE' : 'MENU'}</span></button>
@@ -104,7 +106,7 @@ export default function App() {
         <div className="hero-composition">
           <span className="hero-vertical" aria-hidden="true">THE STRANGE SIDE OF ENGINEERING — 2026</span>
           <div className="hero-headline"><span className="line-one">THINK</span><span className="line-two">WEIRD<span className="bang">!</span></span><span className="line-three">BUILD <i>REAL.</i></span></div>
-          <div className="hero-art" aria-hidden="true"><div className="hero-art-rings"/><RadDogMark className="hero-slime"/><div className="hero-art-tag">100%<br/>UNFINISHED<br/>CURIOSITY</div></div>
+          <div className="hero-art hero-art--shark" aria-hidden="true"><div className="hero-art-rings"/><img className="hero-shark" src="/art/shark-tribal.svg" alt=""/><div className="hero-art-tag">100%<br/>UNFINISHED<br/>CURIOSITY</div></div>
           <ScratchStar className="hero-star"/><div className="hero-sticker" aria-hidden="true">IDEAS<br/>WITH<br/>TEETH ↗</div>
         </div>
         <div className="hero-foot"><p>Hey, I'm <strong>Adityaraj.</strong> I research hard questions, engineer experimental systems, and make things that probably shouldn't fit in one category.</p><a className="loud-button" href="#projects">ENTER THE LAB <ArrowDownRight size={24}/></a></div>
@@ -114,15 +116,34 @@ export default function App() {
       <div className="ribbon" aria-label="Question everything. Build something. Repeat."><div className="ribbon-track" aria-hidden="true">{Array.from({length:4}, (_, i) => <span key={i}>QUESTION EVERYTHING ✳ BUILD SOMETHING ✳ REPEAT ✳ </span>)}</div></div>
 
       <section id="projects" className="projects shell" aria-labelledby="projects-title"><div className="projects-heading"><div><SectionLabel>01 / SELECTED EXPERIMENTS</SectionLabel><h2 id="projects-title">STUFF<br/><em>I MAKE.</em></h2></div><p>Not a trophy shelf. A trail of questions, prototypes and systems that I'm actually working on.</p></div>
-        <div className="project-index">{projects.map((p) => <a className={`project project-${p.skin}`} href={p.href} key={p.number} target="_blank" rel="noopener noreferrer"><div className="project-meta"><span>{p.number} / {p.discipline}</span><span>{p.year}</span></div><div className="project-center"><h3>{p.title}</h3><div className="project-symbol" aria-hidden="true">✳</div></div><div className="project-bottom"><div><strong>{p.pitch}</strong><p>{p.description}</p></div><span className="project-arrow" aria-hidden="true"><ArrowUpRight size={31}/></span></div></a>)}</div>
+        <div className="project-index">{projects.map((p) => {
+          const selected = activeProject === p.number;
+          return <article className={`project project-${p.skin} specimen ${selected ? 'specimen--open' : ''}`} key={p.number}>
+            <div className="project-meta"><span>{p.number} / {p.discipline}</span><span>{p.year}</span></div>
+            <button className="specimen-trigger" type="button" aria-expanded={selected} aria-controls={selected ? `specimen-${p.number}` : undefined} onClick={() => setActiveProject(selected ? null : p.number)}>
+              <span className="project-center"><span className="project-name">{p.title}</span><span className="project-symbol" aria-hidden="true">✳</span></span>
+              <span className="project-bottom"><span><strong>{p.pitch}</strong><span className="project-description">{p.description}</span></span><span className="project-arrow" aria-hidden="true"><ArrowDownRight size={31}/></span></span>
+            </button>
+            {selected && <div className="specimen-sheet" id={`specimen-${p.number}`}>
+              <div className="specimen-stamp" aria-hidden="true">FIELD<br/>NOTES<br/>/{p.number}</div>
+              <div><span className="specimen-kicker">OPEN SPECIMEN / {p.discipline}</span><p><b>QUESTION.</b> {p.question}</p><p><b>APPROACH.</b> {p.approach}</p><p><b>BOUNDARY.</b> {p.boundary}</p><span className="specimen-status">CURRENT STATE — {p.year}</span></div>
+              <a className="specimen-link" href={p.href} target="_blank" rel="noopener noreferrer">EXPLORE THE REPOSITORY <ExternalLink size={18}/></a>
+            </div>}
+          </article>;
+        })}</div>
         <a className="all-projects" href={`${github}?tab=repositories`} target="_blank" rel="noopener noreferrer">OPEN THE FULL REPOSITORY ARCHIVE <ArrowUpRight size={22}/></a>
       </section>
 
       <section className="breakout" aria-label="Creative philosophy"><div className="breakout-shell shell"><span className="breakout-mini">A SMALL PUBLIC SERVICE ANNOUNCEMENT</span><p>GOOD IDEAS<br/>GET <em>MESSY.</em></p><div className="breakout-splat" aria-hidden="true"><SlimeMark/></div><span className="breakout-foot">DON'T CLEAN UP THE INTERESTING PARTS.</span></div></section>
 
-      <section id="about" className="about shell" aria-labelledby="about-title"><div className="about-heading"><SectionLabel>02 / MEET THE HUMAN</SectionLabel><h2 id="about-title">NOT A<br/><em>ROBOT.</em></h2></div><div className="about-layout"><div className="photo-zone"><div className="photo-scrawl" aria-hidden="true">THIS IS<br/>ME ↘</div><div className="photo-cutout"><img src="/portrait.jpg" alt="Portrait of Adityaraj Gupta" onError={(e) => { e.currentTarget.style.display = 'none'; }}/><div className="photo-placeholder"><span>PHOTO<br/>INCOMING</span><small>REAL HUMAN / NO SYNTHETIC FACE</small></div></div><div className="photo-caption">FIG 01 — PERSONAL PHOTO SLOT</div></div><div className="about-copy"><p className="about-lead">COMPUTER SCIENCE STUDENT.<br/>RESEARCH-MINDED BUILDER.<br/><span>PROFESSIONALLY CURIOUS.</span></p><p>I jump between software systems, theoretical questions, creative technology and product experiments. Sometimes the interesting part is the thing that doesn't work yet.</p><p>This is my corner of the internet: a living record of the work, the detours and the ideas worth chasing.</p><a className="text-link" href={github} target="_blank" rel="noopener noreferrer">LOOK THROUGH THE CODE <ArrowUpRight size={21}/></a></div></div></section>
+      <section className="frequency shell" aria-labelledby="frequency-title">
+        <div className="frequency-head"><SectionLabel>02 / THE INTERNET IS STILL WEIRD</SectionLabel><span className="frequency-id">PERSONAL FREQUENCY · INTERACTIVE NOTE</span></div>
+        <div className="frequency-grid"><div><h2 id="frequency-title">TUNE INTO<br/><em>THE STRANGE.</em></h2><p>Curiosity is not a straight line. Pick a frequency and see how I approach the work.</p><div className="frequency-switch" role="group" aria-label="Choose a creative frequency">{(['BUILD','BREAK','REPEAT'] as const).map(item => <button type="button" key={item} className={channel === item ? 'is-active' : ''} aria-pressed={channel === item} onClick={() => setChannel(item)}>{item}</button>)}</div></div><div className={`frequency-display frequency-display--${channel.toLowerCase()}`} aria-live="polite"><div className="frequency-orbit" aria-hidden="true"><span>✳</span><span>✦</span><span>✳</span></div><RadDogMark className="frequency-dog"/><span className="frequency-display-label">NOW PLAYING / {channel}</span><strong>{channel === 'BUILD' ? 'MAKE IT EXIST.' : channel === 'BREAK' ? 'FIND THE EDGE.' : 'TRY AGAIN. BETTER.'}</strong><p>{channel === 'BUILD' ? 'Turn a question into a working experiment.' : channel === 'BREAK' ? 'Test assumptions. Find out what fails and why.' : 'Keep what holds up. Rework what does not.'}</p><span className="frequency-display-foot">BUILD / TEST / LEARN</span></div></div>
+      </section>
 
-      <section id="contact" className="contact" aria-labelledby="contact-title"><div className="shell contact-inner"><SectionLabel>03 / KEEP THE SIGNAL ALIVE</SectionLabel><h2 id="contact-title">LET'S MAKE<br/><em>SOME NOISE.</em></h2><div className="contact-bottom"><p>Research question? Engineering rabbit hole? Weirdly ambitious collaboration? Start with the work.</p><a className="contact-link" href={github} target="_blank" rel="noopener noreferrer"><Github size={22}/> FIND ME ON GITHUB <ArrowUpRight size={24}/></a></div><ScratchStar className="contact-star"/></div></section>
+      <section id="about" className="about shell" aria-labelledby="about-title"><div className="about-heading"><SectionLabel>03 / MEET THE HUMAN</SectionLabel><h2 id="about-title">NOT A<br/><em>ROBOT.</em></h2></div><div className="about-layout"><div className="photo-zone"><div className="photo-scrawl" aria-hidden="true">THIS IS<br/>ME ↘</div><div className="photo-cutout"><img src="/portrait.jpg" alt="Portrait of Adityaraj Gupta" onLoad={(e) => { e.currentTarget.parentElement?.classList.add('has-photo'); }} onError={(e) => { e.currentTarget.style.display = 'none'; }}/><div className="photo-placeholder"><span>PHOTO<br/>INCOMING</span><small>REAL HUMAN / NO SYNTHETIC FACE</small></div></div><div className="photo-caption">FIG 01 — PERSONAL PHOTO SLOT</div></div><div className="about-copy"><p className="about-lead">COMPUTER SCIENCE STUDENT.<br/>RESEARCH-MINDED BUILDER.<br/><span>PROFESSIONALLY CURIOUS.</span></p><p>I jump between software systems, theoretical questions, creative technology and product experiments. Sometimes the interesting part is the thing that doesn't work yet.</p><p>This is my corner of the internet: a living record of the work, the detours and the ideas worth chasing.</p><a className="text-link" href={github} target="_blank" rel="noopener noreferrer">LOOK THROUGH THE CODE <ArrowUpRight size={21}/></a></div></div></section>
+
+      <section id="contact" className="contact" aria-labelledby="contact-title"><div className="shell contact-inner"><SectionLabel>04 / KEEP THE SIGNAL ALIVE</SectionLabel><h2 id="contact-title">LET'S MAKE<br/><em>SOME NOISE.</em></h2><div className="contact-bottom"><p>Research question? Engineering rabbit hole? Weirdly ambitious collaboration? Start with the work.</p><a className="contact-link" href={github} target="_blank" rel="noopener noreferrer"><Github size={22}/> FIND ME ON GITHUB <ArrowUpRight size={24}/></a></div><ScratchStar className="contact-star"/></div></section>
     </main>
     <footer className="footer shell"><span>© {new Date().getFullYear()} ADITYARAJ GUPTA · ALL RIGHTS RESERVED</span><a href="#top">BACK TO THE TOP ↑</a><span>MADE BY A PERSON, FOR PEOPLE.</span></footer>
   </div>;
