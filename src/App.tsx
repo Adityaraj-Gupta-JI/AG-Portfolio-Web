@@ -19,14 +19,15 @@ function route() {
     );
   return location.pathname.replace(/\/$/, '') || '/';
 }
-const preference = matchMedia('(prefers-reduced-motion: reduce)');
+// Preview full motion during local development. Built sites follow the OS.
+const preference = import.meta.env.DEV ? null : matchMedia('(prefers-reduced-motion: reduce)');
 type Pages = typeof import('./Pages');
 export default function App() {
   const [path, setPath] = useState(route);
   const [pages, setPages] = useState<Pages>();
   const [failed, setFailed] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [paused, setPaused] = useState(preference.matches);
+  const [paused, setPaused] = useState(preference?.matches ?? false);
   const quiet = useRef(paused);
   useLayoutEffect(() => {
     quiet.current = paused;
@@ -48,8 +49,8 @@ export default function App() {
       setMenu(false);
       setPath(route());
     }
-    function reduce() {
-      setPaused(preference.matches);
+    function reduce(event: MediaQueryListEvent) {
+      setPaused(event.matches);
     }
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') {
@@ -58,11 +59,11 @@ export default function App() {
       }
     }
     window.addEventListener('popstate', pop);
-    preference.addEventListener('change', reduce);
+    preference?.addEventListener('change', reduce);
     if (menu) window.addEventListener('keydown', escape);
     return () => {
       window.removeEventListener('popstate', pop);
-      preference.removeEventListener('change', reduce);
+      preference?.removeEventListener('change', reduce);
       window.removeEventListener('keydown', escape);
     };
   }, [menu]);

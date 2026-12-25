@@ -704,8 +704,7 @@ input {
   height: auto;
 }
 .shark[data-swim='true'] .drift {
-  /* Let automatic movement settle within five seconds of entering view. */
-  animation: drift 4.8s ease-in-out both;
+  animation: drift 6.8s ease-in-out infinite;
 }
 .shark[data-swim='true'] .current {
   position: absolute;
@@ -718,7 +717,7 @@ input {
   box-shadow:
     -14px 6px 0 -2px var(--bone),
     9px -13px 0 -1px var(--cyan);
-  animation: rise 3.6s ease-out both;
+  animation: rise 3.6s ease-out infinite;
 }
 .current::before {
   content: '';

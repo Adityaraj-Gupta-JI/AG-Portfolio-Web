@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState, type RefObject } from 'react';
 
-// The system preference is the only motion setting. Leave legacy storage untouched.
+// App supplies the effective motion policy. Leave legacy storage untouched.
 export const MotionEnabled = createContext(true);
 
 export function useVisible(ref: RefObject<Element | null>) {
