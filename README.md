@@ -22,7 +22,7 @@ Sprint 01 visual prototype. Not yet production content-approved. See `docs/SPRIN
 
 ## Photo
 
-To use an approved portrait, place a landscape/square image at `public/portrait.jpg`. The hero will automatically use it. The fallback is a CSS-generated AG orb.
+The current portrait is a placeholder. An approved 4:5 portrait requires manual integration into the shared Portrait component.
 
 ## Deployment
 

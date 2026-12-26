@@ -4,7 +4,7 @@
 React/TypeScript/Vite single-page portfolio prototype with hero, selected projects, manifesto, about, and contact. Responsive layout, reduced-motion support, skip link, mobile navigation.
 
 ## Public content restrictions
-- Mr. Habit and restricted company affiliations are intentionally excluded.
+- Only approved public portfolio material is in scope.
 - Project summaries are cautious introductory descriptions, not independent implementation verification.
 - LinkedIn profile URL and contact email have **not** been supplied; the LinkedIn button currently points to the generic LinkedIn homepage and the email button is disabled. Replace only with approved verified contact details.
 - `public/portrait.jpg` is optional and **not included**. Add only an image you authorize for public display.

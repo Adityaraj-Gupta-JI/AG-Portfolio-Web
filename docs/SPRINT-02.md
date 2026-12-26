@@ -18,6 +18,6 @@
 
 ## Content and release gates
 - All project claims require review before production release.
-- Restricted ventures and Mr. Habit are excluded.
+- Only approved public portfolio material is in scope.
 - No placeholder LinkedIn or email links.
 - Operator performs Git operations manually.
