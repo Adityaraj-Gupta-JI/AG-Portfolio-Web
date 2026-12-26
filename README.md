@@ -20,9 +20,16 @@ Run `npm run build` followed by `npm run preview` to test the production site's 
 
 Sprint 01 visual prototype. Not yet production content-approved. See `docs/SPRINT-01.md`.
 
-## Photo
+## Portrait
 
-The current portrait is a placeholder. An approved 4:5 portrait requires manual integration into the shared Portrait component.
+The homepage and About page share the Portrait component
+defined in `src/Home.tsx`.
+
+The approved portrait is stored at `public/site/portrait.webp`
+and served at `/portrait.webp`.
+
+Recommended image dimensions are 960 × 1200 pixels,
+using WebP format with personal metadata removed.
 
 ## Deployment
 

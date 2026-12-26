@@ -38,13 +38,22 @@ export function Shark() {
     </div>
   );
 }
+
 export function Portrait() {
   return (
     <div className="portrait">
-      <span>Portrait coming soon</span>
+      <img
+        src="/portrait.webp"
+        alt="Adityaraj Gupta"
+        width={960}
+        height={1200}
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   );
 }
+
 export function Curve() {
   return (
     <svg className="curve" viewBox="0 0 1100 210" role="img" aria-label="What if it worked?">
