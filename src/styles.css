@@ -363,6 +363,9 @@ img {
   width: 100%;
   max-width: 480px;
   aspect-ratio: 4/5;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
   background: repeating-radial-gradient(
     ellipse at 40% 68%,
     var(--sea) 0 9px,
@@ -374,11 +377,18 @@ img {
   border-radius: 50% 50% 8% 8%;
   box-shadow: 4px 4px var(--pink);
 }
-.portrait span {
-  background: var(--pitch);
-  padding: 10px;
-  font: bold 15px var(--mono);
+
+.portrait > img {
+  display: block;
+  width: 88%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  border-radius: 16px;
 }
+
 .page {
   min-height: calc(100svh - 200px);
   padding: 48px 0 var(--pad);
