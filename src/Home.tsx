@@ -42,14 +42,16 @@ export function Shark() {
 export function Portrait() {
   return (
     <div className="portrait">
-      <img
-        src="/portrait.webp"
-        alt="Adityaraj Gupta"
-        width={960}
-        height={1200}
-        loading="lazy"
-        decoding="async"
-      />
+      <div className="portrait-crop">
+        <img
+          src="/portrait.webp"
+          alt="Adityaraj Gupta"
+          width={960}
+          height={1200}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </div>
   );
 }
